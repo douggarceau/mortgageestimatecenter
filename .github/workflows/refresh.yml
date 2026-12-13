@@ -1,12 +1,10 @@
-name: Daily research refresh
+name: Distribution suspended
 on:
-  schedule:
-    - cron: "15 10 * * *"   # every day ~6:15 AM US Eastern
   workflow_dispatch: {}
-permissions:
-  contents: write
+permissions: {}
 jobs:
   refresh:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,3 +43,4 @@ jobs:
           git add data
           git diff --cached --quiet || git commit -m "Daily research refresh $(date -u +%F)"
           git push
+
